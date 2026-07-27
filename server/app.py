@@ -19,6 +19,10 @@ class Signup(Resource):
     def post(self):
         pass
 
+class CheckSession(Resource):
+    def get(self):
+        pass
+
 api.add_resource(ClearSession, '/clear', endpoint='clear')
 api.add_resource(Signup, '/signup', endpoint='signup')
 
