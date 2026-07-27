@@ -50,7 +50,28 @@ class CheckSession(Resource):
 
 class Login(Resource):
     def post(self):
-        pass
+        data = request.get_json()
+        username = data.get('username', None)
+        password = data.get('password', None)
+        
+        if username is None:
+            return {"error": "You must enter a username"}, 404
+        
+        if password is None:
+            return {"error": "You must enter a password"}, 404
+
+        user = User.query.filter(User.username == username).first()
+
+        if not user:
+            return {"error": "No such user found in the database"}, 401
+
+        if not user.authenticate(password):
+            return {"error": "Incorrect password"}, 401
+        
+        session['user_id'] = user.id
+
+        return UserSchema().dump(user), 200 
+        
 
 class Logout(Resource):
     def delete(self):
