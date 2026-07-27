@@ -15,6 +15,10 @@ class ClearSession(Resource):
 
         return {}, 204
 
+class Signup(Resource):
+    def post(self):
+        pass
+
 api.add_resource(ClearSession, '/clear', endpoint='clear')
 
 if __name__ == '__main__':
