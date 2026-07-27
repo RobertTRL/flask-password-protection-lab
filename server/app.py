@@ -75,8 +75,12 @@ class Login(Resource):
 
 class Logout(Resource):
     def delete(self):
-        pass
+        if session.get('user_id', None)
+            session['user_id'] = None
+            return {}, 204
 
+        return {}, 404
+    
 api.add_resource(ClearSession, '/clear', endpoint='clear')
 api.add_resource(Signup, '/signup', endpoint='signup')
 api.add_resource(CheckSession, '/check_session', endpoint='check_session')
