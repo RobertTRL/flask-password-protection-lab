@@ -17,7 +17,25 @@ class ClearSession(Resource):
 
 class Signup(Resource):
     def post(self):
-        pass
+        data = request.get_json()
+        username = data.get('username', None)
+        password = data.get('password', None)
+
+        if username is None:
+            return {"error": "You must enter a username"}, 404
+
+        if password is None:
+            return {"error": "You must enter a password"}, 404
+
+        new_user = User(username=username)
+        new_user.password_hash = password
+
+        db.session.add(new_user)
+        db.session.commit()
+
+        session['user_id'] = new_user.id
+
+        return UserSchema().dump(new_user), 200
 
 class CheckSession(Resource):
     def get(self):
