@@ -21,7 +21,14 @@ class Signup(Resource):
 
 class CheckSession(Resource):
     def get(self):
-        pass
+        user_id = session.get('user_id', None)
+        
+        if user_id is None:
+            return {}, 204
+        
+        user = User.query.get(user_id)
+        
+        return UserSchema().dump(user), 200
 
 class Login(Resource):
     def post(self):
